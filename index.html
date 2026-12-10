@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Nicky & Norbert — 28.08.2027</title>
+    <!-- Fuentes Web -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+    <!-- PANTALLA DE CARGA (SOBRE EDITORIAL MEJORADO) -->
+    <div id="preloader" class="preloader-overlay">
+        <div class="plane-loader-container">
+            <div class="plane-route-labels">
+                <span class="plane-date-tag">BUE ✈ BUD · 28 · 08 · 2027</span>
+            </div>
+            <div class="plane-track">
+                <div class="plane-line" id="planeLine"></div>
+                <div class="plane-icon" id="planeIcon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 2L11 13"></path>
+                        <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="envelope-stage">
+            <div class="envelope-wrapper">
+                <p class="preloader-subtitle" data-i18n="preloader_sub">Estás invitado a nuestra boda</p>
+                <div class="envelope" id="envelope">
+                    <div class="envelope-back"></div>
+
+                    <!-- Carta interior que sale del sobre y se funde con el Hero -->
+                    <div class="mini-hero-preview" id="miniHeroPreview">
+                        <img src="img/portada.jpg" alt="Nicolle y Norbert">
+                        <div class="mini-card-overlay"></div>
+                    </div>
+
+                    <!-- Pliegues del sobre sin huecos en las esquinas -->
+                    <div class="envelope-side-flaps"></div>
+                    <div class="envelope-pocket"></div>
+                    <div class="flap top-flap"></div>
+
+                    <!-- Sello de lacre interactivo -->
+                    <button class="seal-btn" id="openCardBtn" aria-label="Abrir invitación">
+                        <span class="seal-ring">
+                            <span class="seal-monogram">N&amp;N</span>
+                            <span class="seal-text" data-i18n="btn_abrir">Abrir</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTROL DE MÚSICA FLOTANTE -->
+    <div class="music-control is-light" id="musicControl">
+        <button class="music-btn" id="musicBtn" aria-label="Reproducir / Pausar Música">
+            <svg id="musicIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="1" x2="1" y2="23"></line>
+            </svg>
+        </button>
+    </div>
+    
+    <!-- SELECTOR DE IDIOMA FLOTANTE -->
+    <div class="lang-selector is-light" id="langSelector">
+        <button class="lang-btn" data-lang="es">ES</button>
+        <span class="lang-divider">|</span>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <span class="lang-divider">|</span>
+        <button class="lang-btn" data-lang="hu">HU</button>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero" id="inicio" data-theme="dark">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <div class="hero-tag">NN2808 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> SÜMEG</div>
+            <h1 data-i18n="hero_nombres">Nicolle <br> y Norbert</h1>
+            <p class="fecha" data-i18n="hero_fecha">12 de marzo de 2027</p>
+        </div>
+        <div class="scroll-down-arrow" id="scrollArrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </header>
+
+    <!-- SECCIÓN BIENVENIDA -->
+    <section class="bienvenida" id="bienvenida" data-theme="dark">
+        <div class="bienvenida-content">
+            <div class="bienvenida-box reveal-scale" data-surface="light">
+                <p class="bendicion" data-i18n="bienvenida_bendicion">Nos complace invitarles a uno de nuestros días más especiales; vengan a formar parte del momento que marca el inicio de un nuevo capítulo en nuestras vidas.</p>
+                <div class="padres-contenedor">
+                    <div class="padres-bloque">
+                        <h3 data-i18n="madre_novia">Madre de la novia</h3>
+                        <p>Silvia Toledo</p>
+                    </div>
+                    <div class="padres-bloque">
+                        <h3 data-i18n="padres_novio">Padres del novio</h3>
+                        <p data-i18n="papa_novio">Kis Károly</p>
+                        <p data-i18n="mama_novio">Kis Károlyné Katalin</p>
+                    </div>
+                </div>
+                <p class="invitacion-mensaje" data-i18n="bienvenida_invitacion">Nos complace invitarte a ser parte de este gran día.<br><strong>Esta invitación es para una sola persona.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTADOR -->
+    <section class="contador-seccion" id="contador" data-theme="light">
+        <div class="contador-contenedor reveal">
+            <div class="ruta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+            <h2 class="contador-titulo" data-i18n="contador_faltan">Faltan</h2>
+            <div id="countdown" class="contador-bloque">
+                <div class="cd-item"><span class="cd-numero" id="cd-days">0</span><span class="cd-etiqueta" data-i18n="cd_dias">Días</span></div>
+                <span class="cd-separador">:</span>
+                <div class="cd-item"><span class="cd-numero" id="cd-hours">00</span><span class="cd-etiqueta" data-i18n="cd_hs">Hrs</span></div>
+                <span class="cd-separador">:</span>
+                <div class="cd-item"><span class="cd-numero" id="cd-minutes">00</span><span class="cd-etiqueta" data-i18n="cd_min">Min</span></div>
+                <span class="cd-separador">:</span>
+                <div class="cd-item"><span class="cd-numero" id="cd-seconds">00</span><span class="cd-etiqueta" data-i18n="cd_seg">Seg</span></div>
+            </div>
+            <p class="contador-subtitulo" data-i18n="contador_boda">para nuestra boda</p>
+        </div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section class="historia" id="historia" data-theme="dark">
+        <div class="historia-container">
+            <h2 class="historia-titulo-general reveal" data-i18n="historia_titulo">Nuestra historia</h2>
+            
+            <div class="sellos reveal"><span class="sello"><span><b>AR</b>Argentina</span></span><span class="sello" style="--r:9deg"><span><b>BO</b>Bolivia</span></span><span class="sello"><span><b>HU</b>Magyarország</span></span><span class="sello" style="--r:-4deg"><span><b>DE</b>Deutschland</span></span><span class="sello" style="--r:12deg"><span><b>IT</b>Italia</span></span></div>
+            <!-- FILA 1 -->
+            <div class="historia-fila">
+                <div class="historia-col-visual reveal-left">
+                    <div class="frame-img frame-historia-ppal">
+                        <img src="img/historia1.jpg" alt="Nicolle y Norbert">
+                    </div>
+                </div>
+                <div class="historia-col-texto reveal-right">
+                    <p data-i18n="historia_p1">Algunas parejas se conocen por internet, otras en grupos de amigos, en el trabajo, en la escuela o en la universidad. Las posibilidades son infinitas; la nuestra surgió tirados en el piso del pasillo del aeropuerto de Buenos Aires, mientras esperábamos la salida de nuestro vuelo, que tenía un retraso enorme. ¿Qué aerolínea sería? ¿Flybondi, tal vez? (Obvio que Flybondi.)</p>
+                    <p data-i18n="historia_p2">Después de eso, el camino hasta llegar al día de hoy fue bastante movido, pero todo empezó la mañana del 12 de marzo de 2024. Hubo una cita acordada a la que una de las partes (quizás la argentina — claro, la latinoamericana) no apareció; hubo un encuentro casual que le debemos a una de las partes (quizás a la argentina), y el hecho de que pudiéramos hablar a solas se lo debemos a la tercera parte (el venezolano — él era solo un amigo, tranquilos, esto no se va a convertir en una telenovela latinoamericana).</p>
+                </div>
+            </div>
+
+            <!-- FILA 2: TEXTO + GALERÍA EDITORIAL EN CROSSFADE -->
+            <div class="historia-fila historia-fila-invertida">
+                <div class="historia-col-texto reveal-left">
+                    <p data-i18n="historia_p3">El camino fue realmente zumbón: pasó por Argentina, Bolivia, Hungría, Alemania e Italia; por buses nocturnos, accidentes en pistas de carreras, bailes bajo la lluvia, empapadas, millones de picaduras de mosquitos, besos bajo billones de estrellas, comiendo lángos (una comida húngara riquísima), bebiendo mates y muchas cosas más. Hasta llegar al momento en el que ya no tenemos que planear nuestro futuro desde 12 mil kilómetros de distancia, ni decidir cada tres meses cuándo podremos vernos por dos semanas, sino que basta con hacerlo en nuestra cocina, gritando por encima de algún reggaetón, cumbia o lo que esté sonando.</p>
+                    <p data-i18n="historia_p4">Así fue como la argentina y el húngaro terminaron juntos, con la ayuda del venezolano.</p>
+                </div>
+                
+                <div class="historia-col-visual reveal-right">
+                    <div class="galeria-editorial" id="galeriaHistoria">
+                        <div class="galeria-marco" id="galeriaStageWrapper" title="Toca para ver la siguiente foto">
+                            <div class="galeria-stage" id="galeriaStage">
+                                <div class="galeria-slide activa"><div class="galeria-slide-bg" style="background-image: url('img/reel1.jpg')"></div><img src="img/reel1.jpg" alt="Recuerdo 1" loading="lazy"></div>
+                                <div class="galeria-slide"><div class="galeria-slide-bg" style="background-image: url('img/reel2.jpg')"></div><img src="img/reel2.jpg" alt="Recuerdo 2" loading="lazy"></div>
+                                <div class="galeria-slide"><div class="galeria-slide-bg" style="background-image: url('img/reel3.jpg')"></div><img src="img/reel3.jpg" alt="Recuerdo 3" loading="lazy"></div>
+                                <div class="galeria-slide"><div class="galeria-slide-bg" style="background-image: url('img/reel4.jpg')"></div><img src="img/reel4.jpg" alt="Recuerdo 4" loading="lazy"></div>
+                                <div class="galeria-slide"><div class="galeria-slide-bg" style="background-image: url('img/reel5.jpg')"></div><img src="img/reel5.jpg" alt="Recuerdo 5" loading="lazy"></div>
+                                <div class="galeria-slide"><div class="galeria-slide-bg" style="background-image: url('img/reel6.jpg')"></div><img src="img/reel6.jpg" alt="Recuerdo 6" loading="lazy"></div>
+                                <div class="galeria-slide"><div class="galeria-slide-bg" style="background-image: url('img/reel7.jpg')"></div><img src="img/reel7.jpg" alt="Recuerdo 7" loading="lazy"></div>
+                                <div class="galeria-slide"><div class="galeria-slide-bg" style="background-image: url('img/reel8.jpg')"></div><img src="img/reel8.jpg" alt="Recuerdo 8" loading="lazy"></div>
+                                <div class="galeria-slide"><div class="galeria-slide-bg" style="background-image: url('img/reel9.jpg')"></div><img src="img/reel9.jpg" alt="Recuerdo 9" loading="lazy"></div>
+                            </div>
+                        </div>
+                        <div class="galeria-footer">
+                            <span class="galeria-contador" id="galeriaContador">01 / 09</span>
+                            <div class="galeria-progreso-barra">
+                                <div class="galeria-progreso-fill" id="galeriaProgreso"></div>
+                            </div>
+                            <div class="galeria-controles">
+                                <button class="galeria-nav-btn" id="prevFotoBtn" aria-label="Foto anterior">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                </button>
+                                <button class="galeria-nav-btn" id="nextFotoBtn" aria-label="Siguiente foto">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EL GRAN DÍA -->
+    <section class="gran-dia" id="gran-dia" data-theme="light">
+        <div class="gran-dia-texto reveal-left">
+            <h2 data-i18n="gran_dia_titulo">Acompáñanos<br>cuando demos el<br>"sí, acepto"</h2>
+            <div class="pases">
+                <p class="escala-previa" data-i18n="escala_previa">Escala anterior: Buenos Aires · 12.03.2027 ✓</p>
+                <div class="pase"><div class="pase-main"><span class="pase-tipo" data-i18n="pase_igl_tipo">Ceremonia religiosa</span><h3>Urunk Mennybemenetele</h3><p data-i18n="pase_igl_info">Iglesia católica · Sümeg, Hungría</p></div><div class="pase-stub"><b>--:--</b><small>28 AGO</small></div></div>
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+de+Nicolle+y+Norbert&dates=20270828/20270829&location=S%C3%BCmeg,+Hungary" target="_blank" rel="noopener noreferrer" class="btn-calendario" style="align-self:flex-start"><span data-i18n="btn_agendar">Agendar fecha</span></a>
+            </div>
+        </div>
+        <div class="gran-dia-imagen reveal-right">
+            <div class="frame-img frame-dia">
+                <img src="img/gran-dia.jpg" alt="El Gran Día - Nicolle y Norbert">
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN (CASA IDILIO - BETHLEM 451) -->
+    <section class="como-llegar" id="ubicacion" data-theme="dark">
+        <div class="mapa-contenedor frame-img reveal-scale">
+            <iframe title="Mapa de ubicación - Casa Idilio" src="https://www.google.com/maps?q=Urunk+Mennybemenetele+templom+S%C3%BCmeg&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="info-llegar reveal-right">
+            <h2 data-i18n="llegar_titulo">Cómo llegar</h2>
+            <div class="item-llegar reveal delay-1">
+                <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <p data-i18n="llegar_item1">Casa Idilio - San Telmo</p>
+            </div>
+            <div class="item-llegar reveal delay-2">
+                <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 3h6v2H9z"></path><path d="M5 11l2-5h10l2 5"></path><rect x="3" y="11" width="18" height="7" rx="2"></rect><circle cx="6.5" cy="14.5" r="1" fill="currentColor"></circle><circle cx="17.5" cy="14.5" r="1" fill="currentColor"></circle><path d="M6 18v2"></path><path d="M18 18v2"></path>
+                </svg>
+                <p data-i18n="llegar_item2">Taxis / Apps de Transporte</p>
+            </div>
+            <div class="item-llegar reveal delay-3">
+                <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                <p><a href="https://maps.app.goo.gl/oBLEC1E6ajrgAPfJA" target="_blank" rel="noopener noreferrer" class="link-mapa" data-i18n="llegar_item3">Lugar: Casa Idilio (Bethlem 451)</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VESTIMENTA -->
+    <section class="vestimenta" id="vestimenta" data-theme="light">
+        <h2 class="titulo-seccion reveal" data-i18n="vestimenta_titulo">Código de vestimenta</h2>
+        <div class="vestimenta-grid">
+            <div class="tarjeta-vestimenta reveal delay-1">
+                <div class="frame-img frame-beveled">
+                    <img src="img/vestimenta-damas.jpg" alt="Código de vestimenta Damas">
+                </div>
+                <h3 data-i18n="damas_titulo">DAMAS</h3>
+                <p data-i18n="damas_desc">Vestidos en tonos azul, burdeos, plateado o negro.</p>
+            </div>
+            <div class="tarjeta-vestimenta reveal delay-2">
+                <div class="frame-img frame-beveled">
+                    <img src="img/vestimenta-caballeros.jpg" alt="Código de vestimenta Caballeros">
+                </div>
+                <h3 data-i18n="caballeros_titulo">CABALLEROS</h3>
+                <p data-i18n="caballeros_desc">Traje formal o esmoquin.<br>Corbata o moño opcional.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CRONOGRAMA (ANIMACIÓN SECUENCIAL 1 POR 1) -->
+    <section class="cronograma" id="cronograma" data-theme="dark">
+        <div class="cronograma-izquierda reveal-left">
+            <h2 data-i18n="crono_titulo">Cronograma</h2>
+            <p class="cronograma-fecha" data-i18n="crono_fecha">12 de marzo de 2027</p>
+            <div class="cronograma-imagen">
+                <img src="img/ilustracion-evento.jpg" alt="Ilustración del lugar">
+            </div>
+        </div>
+        <div class="cronograma-derecha" id="cronogramaLista" data-stagger-group>
+            <div class="item-cronograma crono-step step-1"><span class="hora">05:00 PM</span><span class="evento" data-i18n="crono_e1">Ceremonia</span></div>
+            <div class="item-cronograma crono-step step-2"><span class="hora">06:00 PM</span><span class="evento" data-i18n="crono_e2">Baile de los novios</span></div>
+            <div class="item-cronograma crono-step step-3"><span class="hora">06:30 PM</span><span class="evento" data-i18n="crono_e3">Brindis familiar</span></div>
+            <div class="item-cronograma crono-step step-4"><span class="hora">07:30 PM</span><span class="evento" data-i18n="crono_e4">Inicio de la fiesta</span></div>
+            <div class="item-cronograma crono-step step-5"><span class="hora">09:00 PM</span><span class="evento" data-i18n="crono_e5">Juegos sorpresa</span></div>
+            <div class="item-cronograma crono-step step-6"><span class="hora">11:00 PM</span><span class="evento" data-i18n="crono_e6">Fin de la fiesta</span></div>
+        </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="rsvp-seccion" id="rsvp" data-theme="light">
+        <div class="rsvp-contenedor rsvp-ticket reveal-scale">
+            <span class="pase-tipo">Check-in</span>
+            <h2>RSVP</h2>
+            <p class="rsvp-fecha" data-i18n="rsvp_desc"></p>
+            <div class="rsvp-datos">
+                <div><small data-i18n="rsvp_l1">Pasajeros</small><b data-i18n="rsvp_v1">1 persona</b></div>
+                <div><small data-i18n="rsvp_l2">Alojamiento</small><b data-i18n="rsvp_v2">Hotel o por tu cuenta</b></div>
+            </div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeN4awMIVw9t3myDVKdMwn2GnnbkNJw3hu25PRtPSZh7KiZ_g/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-confirmar" data-i18n="rsvp_btn">Confirmar asistencia</a>
+        </div>
+    </section>
+
+    <!-- REGALOS -->
+    <section class="regalos" id="regalos" data-theme="dark">
+        <div class="regalos-header reveal">
+            <h2 data-i18n="regalos_titulo">Para nuestro nuevo hogar</h2>
+            <p data-i18n="regalos_desc">Estamos comenzando una nueva etapa y construyendo juntos nuestro hogar. Si desean acompañarnos con un detalle, un aporte en sobre o en nuestra cuenta bancaria será recibido con muchísimo cariño y gratitud.<br><br>Gracias por formar parte de nuestra historia. 💙</p>
+        </div>
+
+        <div class="regalos-grid reveal-scale">
+            <!-- Cuentas Bancarias: Argentina y Europa -->
+            <div class="tarjeta-regalo cuentas-columna">
+                <!-- Cuenta 1: Banco Galicia (Argentina) -->
+                <details class="cuenta-dropdown" data-surface="light">
+                    <summary data-i18n="regalos_btn_cuenta_ar">▾ Cuenta Argentina (Banco Galicia)</summary>
+                    <div class="cuenta-contenido">
+                        <p><strong data-i18n="lbl_banco">Banco:</strong> Banco Galicia (Argentina)</p>
+                        <p><strong>Alias:</strong> <span>NickyNorbert</span></p>
+                        <p><strong>CBU:</strong> <span>0070137830004078786830</span></p>
+                        <p><strong>CUIL:</strong> <span>27-39301770-3</span></p>
+                        <p><strong data-i18n="lbl_nro_cuenta">Nro. de cuenta:</strong> <span>407878681373</span></p>
+                        <div class="cuenta-botones-grupo">
+                            <button type="button" class="btn-copiar-cbu" data-copy="0070137830004078786830" data-i18n="btn_copiar_cbu">Copiar CBU</button>
+                            <button type="button" class="btn-copiar-cbu" data-copy="NickyNorbert" data-i18n="btn_copiar_alias">Copiar Alias</button>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Cuenta 2: OTP Bank (Europa) -->
+                <details class="cuenta-dropdown" data-surface="light">
+                    <summary data-i18n="regalos_btn_cuenta_eu">▾ Cuenta Europa (OTP Bank)</summary>
+                    <div class="cuenta-contenido">
+                        <p><strong data-i18n="lbl_banco">Banco:</strong> OTP Bank (Europa)</p>
+                        <p><strong data-i18n="lbl_nro_cuenta">Nro. de cuenta:</strong> <span>1177311900272449</span></p>
+                        <div class="cuenta-botones-grupo">
+                            <button type="button" class="btn-copiar-cbu" data-copy="1177311900272449" data-i18n="btn_copiar">Copiar número de cuenta</button>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Caja de sobres -->
+            <div class="tarjeta-regalo regalo-centro">
+                <svg class="icono-regalo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <h3 data-i18n="regalos_sobres">Caja de sobres</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESPEDIDA -->
+    <section class="despedida" id="despedida" data-theme="dark">
+        <div class="imagen-container"><img src="img/despedida.jpg" alt="Fondo Final" class="imagen-fondo"></div>
+        <div class="overlay-despedida"></div>
+        <div class="despedida-contenido reveal-scale"><h2 data-i18n="despedida_titulo">¡Nos vemos ahí!</h2></div>
+    </section>
+
+    <!-- NAVEGACIÓN FLOTANTE -->
+    <nav class="nav-flotante is-light" id="navFlotante">
+        <a data-target="inicio" class="nav-item activo">
+            <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span class="nav-texto" data-i18n="nav_inicio">Inicio</span>
+        </a>
+        <a data-target="ubicacion" class="nav-item">
+            <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span class="nav-texto" data-i18n="nav_ubicacion">Ubicación</span>
+        </a>
+        <a data-target="vestimenta" class="nav-item">
+            <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path></svg>
+            <span class="nav-texto" data-i18n="nav_vestimenta">Vestimenta</span>
+        </a>
+        <a data-target="cronograma" class="nav-item">
+            <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span class="nav-texto" data-i18n="nav_horario">Horario</span>
+        </a>
+        <a data-target="rsvp" class="nav-item">
+            <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span class="nav-texto">RSVP</span>
+        </a>
+        <a data-target="regalos" class="nav-item">
+            <svg class="nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+            <span class="nav-texto" data-i18n="nav_regalos">Regalos</span>
+        </a>
+    </nav>
+
+    <!-- Script principal externo -->
+    <script src="script.js" defer></script>
+</body>
+</html>
