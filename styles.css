@@ -64,7 +64,7 @@ h1, h2, h3, h4, h5, h6, p, a, span {
 .overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(40, 10, 20, 0.74), rgba(40, 10, 20, 0.22));
+    background: linear-gradient(to top, rgba(40, 10, 20, 0.8) 0%, rgba(40, 10, 20, 0.35) 30%, rgba(40, 10, 20, 0.06) 60%, rgba(40, 10, 20, 0.04) 100%);
     z-index: 1;
 }
 
@@ -1572,7 +1572,7 @@ h1, h2, h3, h4, h5, h6, p, a, span {
 .mini-card-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(40, 10, 20, 0.74), rgba(40, 10, 20, 0.22));
+    background: linear-gradient(to top, rgba(40, 10, 20, 0.8) 0%, rgba(40, 10, 20, 0.35) 30%, rgba(40, 10, 20, 0.06) 60%, rgba(40, 10, 20, 0.04) 100%);
     pointer-events: none;
 }
 
@@ -1942,3 +1942,18 @@ h1, h2, h3, h4, h5, h6, p, a, span {
 .rsvp-datos div+div{border-left:1px solid #e3e5ea}
 .rsvp-datos small{font-size:.7rem;letter-spacing:1.5px;color:var(--azul)}
 .rsvp-datos b{font-family:var(--font-titulos);font-size:1.25rem;color:var(--color-azul-marino)}
+
+.cronograma-derecha.activo .step-7{transition-delay:.74s}
+.cronograma-derecha.activo .step-8{transition-delay:.85s}
+@media (max-width:768px){
+  .hero-content{margin:0 6% 62px}
+  .hero h1{font-size:clamp(2.1rem,9vw,2.7rem);line-height:1.02;margin-bottom:8px}
+  .hero h1 br{display:none}
+  .hero-tag{margin-bottom:10px;padding:5px 12px;font-size:.68rem}
+}
+
+/* Pantallas verticales: encuadre centrado en la pareja */
+@media (max-aspect-ratio: 1/1){
+  .hero{background-position:33% center}
+  .mini-hero-preview img{object-position:33% center}
+}
