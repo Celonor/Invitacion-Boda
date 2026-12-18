@@ -620,4 +620,4 @@ Object.assign(traducciones.hu,{escala_previa:"Előző állomás: Buenos Aires ·
 
 Object.assign(traducciones.es,{crono_e1:'Misa religiosa',crono_e2:'Recepción en el salón',crono_e3:'Brindis familiar',crono_e4:'Vals de los novios',crono_e5:'Inicio de la fiesta',crono_e6:'Baile húngaro y cambio de vestuario',crono_e7:'Juegos y diversión',crono_e8:'Fin de la fiesta'});
 Object.assign(traducciones.en,{crono_e1:'Holy Mass',crono_e2:'Reception at the venue',crono_e3:'Family toast',crono_e4:"The couple's waltz",crono_e5:'Party starts',crono_e6:'Hungarian dance & outfit change',crono_e7:'Games & fun',crono_e8:'End of the party'});
-Object.assign(traducciones.hu,{crono_e1:'Szentmise',crono_e2:'Fogadás a teremben',crono_e3:'Családi koccintás',crono_e4:'Az ifjú pár keringője',crono_e5:'Kezdődik a buli',crono_e6:'Magyar tánc és ruhacsere',crono_e7:'Játékok és szórakozás',crono_e8:'Buli vége'});
+Object.assign(traducciones.hu,{crono_e1:'Egyházi szertartás',crono_e2:'Fogadás',crono_e3:'Koccintás',crono_e4:'Az ifjú pár keringője',crono_e5:'Kezdődik a buli',crono_e6:'Magyar tánc és ruhacsere',crono_e7:'Játékok és szórakozás',crono_e8:'Buli vége'});
